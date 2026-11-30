@@ -11,21 +11,26 @@ A professional personal website built with plain **HTML, CSS, and JavaScript** (
 ```
 Personal Website/
 ├── index.html          # Main page (all content sections)
+├── projects/           # Project directory and links
+│   └── index.html
+├── portfolio/          # Separate selected-work portfolio
 ├── css/
 │   └── style.css       # All styling, responsive design, animations
 ├── js/
 │   └── main.js         # Mobile nav, scroll reveal, typewriter, particles
 ├── assets/             # Images used by the live site
 │   ├── avatar.png          # Hero portrait (personal photo)
+│   ├── logo.svg            # GitHub-inspired mark and browser icon
 │   ├── about-photo.jpg     # About-section photo
 │   ├── project-agentic.png # Project banner: agentic financial workflow
 │   ├── project-rule72.png  # Project banner: multi-agent demo
 │   ├── project-icarus.png          # Project banner: Icarus canvas game
 │   ├── project-beyond-tuition.png  # Project banner: Beyond-Tuition dashboard
+│   ├── project-pj-go.png           # Project banner: PJ Go harbor view
 │   ├── project-beibi.svg           # Project banner: BEI BI game
 │   ├── project-atlas.png           # Project banner: D3 player value dashboard
 │   ├── github.svg                  # GitHub logo (contact section)
-│   └── favicon.svg         # Browser tab icon
+│   └── favicon.svg         # Previous browser icon
 ├── 素材/               # Source material (originals, PDFs, retired placeholders)
 └── README.md
 ```

@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
 </head>
 <body>
 
@@ -29,7 +29,7 @@
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a href="#top" class="nav__logo" aria-label="Zicheng Liu, back to top">
-        <span class="nav__logo-mark">ZL</span>
+        <img class="nav__logo-mark" src="assets/logo.svg" alt="" width="38" height="38" />
         <span class="nav__logo-text">Zicheng Liu</span>
       </a>
       <button type="button" class="nav__toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="home-navigation">
@@ -208,7 +208,7 @@
             <h3>Outdoor Event-Driven Storytelling</h3>
             <p class="research-card__role">
               Independent Summer Research Subproject &nbsp;·&nbsp;
-              Advised by Prof. Paola Cascante-Bonilla
+              Advised by Prof. <a href="https://paolacascante.com/" target="_blank" rel="noopener noreferrer">Paola Cascante-Bonilla</a>
             </p>
             <ul class="research-card__points">
               <li>I turned CARLA and OpenMap tiles into outdoor stages and adapted the routes so simulated crowds stayed on sidewalks.</li>
@@ -232,7 +232,7 @@
             <h3>EgoGroups</h3>
             <p class="research-card__role">
               Synthetic Perception and Learning Lab &nbsp;·&nbsp;
-              Advised by Prof. Paola Cascante-Bonilla
+              Advised by Prof. <a href="https://paolacascante.com/" target="_blank" rel="noopener noreferrer">Paola Cascante-Bonilla</a>
             </p>
             <ul class="research-card__points">
               <li>I watched walking-tour footage and labeled who was in each group and how people interacted.</li>
@@ -283,7 +283,6 @@
           <article class="project-card project-card--featured reveal">
             <div class="project-card__banner project-card__banner--social" aria-hidden="true">
               <img src="portfolio/media/rv029-poster.webp" alt="" />
-              <span class="project-card__flag">Top Project</span>
             </div>
             <div class="project-card__body">
               <h3>Social Tour Simulator</h3>
@@ -297,57 +296,27 @@
                 from floating views focused on groups, and from overhead. The simulator also
                 records who is visible and where each person walks.
               </p>
-              <a class="project-card__link" href="portfolio/#social-tour">
-                Watch the demo in Portfolio
+              <a class="project-card__link" href="portfolio/media/rv029.mp4">
+                Watch the demo
               </a>
             </div>
           </article>
 
           <article class="project-card reveal">
-            <div class="project-card__banner project-card__banner--beibi" aria-hidden="true">
-              <img src="assets/project-beibi.svg" alt="" />
+            <div class="project-card__banner" aria-hidden="true">
+              <img src="assets/project-pj-go.png" alt="" />
             </div>
             <div class="project-card__body">
-              <h3>BEI BI</h3>
+              <h3>PJ Go</h3>
               <ul class="tag-list" aria-label="Technologies used">
-                <li class="tag">Game Design</li>
-                <li class="tag">JavaScript</li>
-                <li class="tag">AI-Assisted Dev</li>
+                <li class="tag">TypeScript</li>
+                <li class="tag">Three.js</li>
+                <li class="tag">OpenStreetMap</li>
               </ul>
-              <p>
-                I came up with this card game in elementary school and built a browser prototype
-                with AI-assisted coding. In one set of 150 six-player bot games, the player in the
-                first turn position finished last 38% of the time.
-              </p>
-              <a class="project-card__link" href="portfolio/#bei-bi">
-                Read the balance study in Portfolio
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-card__banner project-card__banner--icarus" aria-hidden="true">
-              <img src="assets/project-icarus.png" alt="" />
-            </div>
-            <div class="project-card__body">
-              <h3>Icarus</h3>
-              <ul class="tag-list" aria-label="Technologies used">
-                <li class="tag">JavaScript</li>
-                <li class="tag">HTML Canvas</li>
-                <li class="tag">CSS</li>
-              </ul>
-              <p>
-                Hold to climb over the sea. Flying higher earns points faster, and the sun
-                melts your wax wings if you stay up too long. I built the playable prototype
-                for our course project.
-              </p>
+              <p>Explore a 3D model of Port Jefferson, follow routes through the harbor, and play mini games at nine local stops.</p>
               <div class="project-card__links">
-                <a class="project-card__link" href="https://galactus06.github.io/icarus/" target="_blank" rel="noopener noreferrer">
-                  Play Icarus
-                </a>
-                <a class="project-card__link project-card__link--ghost" href="https://github.com/GALACTUS06/icarus" target="_blank" rel="noopener noreferrer">
-                  View source
-                </a>
+                <a class="project-card__link" href="https://galactus06.github.io/pj-go/" target="_blank" rel="noopener noreferrer">Play PJ Go</a>
+                <a class="project-card__link project-card__link--ghost" href="https://github.com/GALACTUS06/pj-go" target="_blank" rel="noopener noreferrer">View source</a>
               </div>
             </div>
           </article>
@@ -379,71 +348,8 @@
             </div>
           </article>
 
-          <article class="project-card reveal">
-            <div class="project-card__banner project-card__banner--agents" aria-hidden="true">
-              <img src="assets/project-rule72.png" alt="" />
-            </div>
-            <div class="project-card__body">
-              <h3>Rule of 72 Multi-Agent Demo</h3>
-              <ul class="tag-list" aria-label="Technologies used">
-                <li class="tag">Python</li>
-                <li class="tag">AWS Bedrock</li>
-                <li class="tag">Meta Llama 3</li>
-              </ul>
-              <p>
-                Ask how long money takes to double at 8%, or compare several rates. One agent
-                explains the Rule of 72, and a calculator works out the numbers and plots the growth.
-              </p>
-              <a class="project-card__link" href="https://github.com/GALACTUS06/rule-of-72-multi-agent-demo" target="_blank" rel="noopener noreferrer">
-                View on GitHub
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-card__banner project-card__banner--finance" aria-hidden="true">
-              <img src="assets/project-agentic.png" alt="" />
-            </div>
-            <div class="project-card__body">
-              <h3>Agentic Financial Insights Workflow</h3>
-              <ul class="tag-list" aria-label="Technologies used">
-                <li class="tag">Python</li>
-                <li class="tag">AWS Bedrock</li>
-                <li class="tag">Pandas</li>
-              </ul>
-              <p>
-                A command-line demo that turns four months of synthetic transactions into
-                monthly reports. AWS Bedrock plans the workflow and categorizes transactions.
-                Python calculates the totals.
-              </p>
-              <a class="project-card__link" href="https://github.com/GALACTUS06/agentic-financial-insights-workflow" target="_blank" rel="noopener noreferrer">
-                View on GitHub
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card reveal">
-            <div class="project-card__banner project-card__banner--atlas" aria-hidden="true">
-              <img src="assets/project-atlas.png" alt="" />
-            </div>
-            <div class="project-card__body">
-              <h3>Player Value Atlas</h3>
-              <ul class="tag-list" aria-label="Technologies used">
-                <li class="tag">JavaScript / D3.js</li>
-                <li class="tag">Python</li>
-                <li class="tag">HTML/CSS</li>
-              </ul>
-              <p>
-                Explore how soccer player performance and market value are related using
-                scatterplots and histograms. The dataset includes 59,137 player-season-team
-                records from Europe's top five leagues.
-              </p>
-              <a class="project-card__link" href="https://github.com/GALACTUS06/football-player-value-lab" target="_blank" rel="noopener noreferrer">
-                View on GitHub
-              </a>
-            </div>
-          </article>
         </div>
+        <p class="projects__more"><a class="btn btn--ghost" href="projects/index.html">View all projects</a></p>
       </div>
     </section>
 

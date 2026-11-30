@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="outline"><circle cx="32" cy="32" r="30"/></clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="#f0f0f0"/>
+  <g fill="#4755d8" clip-path="url(#outline)">
+    <path d="M17 7h30v10H17zM7 17h10v20H7zM27 17h10v20H27zM47 17h10v20H47zM17 37h10v20H17zM37 37h10v20H37z"/>
+  </g>
+  <circle cx="32" cy="32" r="30" fill="none" stroke="#1c2333" stroke-width="1.5"/>
+</svg>
