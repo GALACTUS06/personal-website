@@ -42,6 +42,8 @@ body {
 img { max-width: 100%; display: block; }
 a { color: var(--color-accent); text-decoration: none; transition: color 0.25s ease; }
 a:hover { color: var(--color-accent-soft); }
+.text-link { text-decoration: underline; text-underline-offset: 0.16em; }
+.text-link:hover { color: var(--color-ink); }
 ul { list-style: none; }
 
 .container {
