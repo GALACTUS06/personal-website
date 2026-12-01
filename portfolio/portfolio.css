@@ -212,17 +212,17 @@
 
 .portfolio-image-pair img,
 .icarus-shot img,
-.beyond-shot img {
+.portfolio-shot img {
   width: 100%;
   height: auto;
   border-radius: var(--radius-sm);
 }
 
-.beyond-shot {
+.portfolio-shot {
   align-self: start;
 }
 
-.beyond-shot figcaption {
+.portfolio-shot figcaption {
   margin-top: 0.5rem;
   color: var(--color-ink-soft);
   font-size: 0.83rem;
@@ -306,6 +306,7 @@
 
 .project-directory { margin: 0 0 3rem; }
 .project-directory h2 { font-family: var(--font-heading); font-size: 1.5rem; margin-bottom: 0.75rem; }
+.project-directory__intro { margin-bottom: 1rem; color: var(--color-ink-soft); }
 .project-directory__item {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
