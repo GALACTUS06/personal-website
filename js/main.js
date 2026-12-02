@@ -6,6 +6,18 @@
 (function () {
   "use strict";
 
+  // Load the lab website on request and stop its animation when the preview closes.
+  const labPreview = document.getElementById("lab-website-preview");
+  const labSiteLink = document.getElementById("lab-website-link");
+  if (labPreview && labSiteLink) {
+    const frame = labPreview.querySelector("iframe");
+    labPreview.addEventListener("toggle", function () {
+      if (labPreview.open) frame.src = labSiteLink.href;
+      else frame.removeAttribute("src");
+    });
+    labPreview.hidden = false;
+  }
+
   /* ---------- Mobile navigation toggle ---------- */
   const toggle = document.querySelector(".nav__toggle");
   const menu = document.querySelector(".nav__menu");
