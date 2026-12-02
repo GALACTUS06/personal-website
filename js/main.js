@@ -12,8 +12,12 @@
   if (labPreview && labSiteLink) {
     const frame = labPreview.querySelector("iframe");
     labPreview.addEventListener("toggle", function () {
-      if (labPreview.open) frame.src = labSiteLink.href;
-      else frame.removeAttribute("src");
+      if (labPreview.open) {
+        frame.src = labSiteLink.href;
+        labPreview.scrollIntoView({ block: "start" });
+      } else {
+        frame.removeAttribute("src");
+      }
     });
     labPreview.hidden = false;
   }
