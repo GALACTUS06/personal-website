@@ -313,6 +313,27 @@
 .lab-case .project-directory { margin-bottom: 2.4rem; }
 .lab-case .project-directory__item:last-child { border-bottom: 1px solid var(--color-line); }
 
+.design-studio__comparisons,
+.design-studio__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.design-studio__comparisons {
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+  margin-block: 1.5rem;
+}
+
+.design-studio__pair { gap: 0.55rem; }
+
+.design-studio__version {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
 .rank-chart {
   --position-column: 4.65rem;
   --rate-column: 3.1rem;
@@ -416,6 +437,7 @@
   .portfolio-secondary { grid-template-columns: 1fr; }
 
   .portfolio-collaboration { grid-template-areas: "summary" "image"; }
+  .design-studio__comparisons { grid-template-columns: minmax(0, 1fr); }
   .demo { gap: 0.75rem; }
 
   .demo__facts {
