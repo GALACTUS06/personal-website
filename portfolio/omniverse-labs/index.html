@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zicheng Liu’s work with OMNIVERSE LABS on interactive navigation and browser tools for live performance.">
+  <meta name="description" content="Zicheng Liu’s work with OMNIVERSE LABS on interactive navigation, live performance tools, and a local image-making studio.">
   <title>My work with OMNIVERSE LABS | Zicheng Liu</title>
   <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,6 +94,56 @@
       </figure>
     </section>
 
+    <section class="portfolio-project design-studio" id="design-studio" aria-labelledby="design-studio-title">
+      <div class="portfolio-secondary">
+        <header class="portfolio-project-header">
+          <h2 id="design-studio-title">OMNIVERSE Design Studio</h2>
+          <p>Can a library and a ring share a visual language?</p>
+        </header>
+        <div class="portfolio-author-copy">
+          <p class="lab-case__role"><strong>My role.</strong> I chose the surreal look of early Stable Diffusion as the visual direction and proposed training a shared style LoRA to explore how the lab’s design language could carry from architecture to jewelry.</p>
+          <p>The local ComfyUI studio applies a style adapter trained on the lab’s past designs. Both examples use SD3 Medium and the same LoRA. Within each pair, the prompt and seed stay fixed while LoRA strength changes from 0 to 0.85.</p>
+        </div>
+      </div>
+
+      <div class="design-studio__comparisons">
+        <figure class="portfolio-shot">
+          <div class="design-studio__pair">
+            <div>
+              <img src="../media/design-studio-library-base.webp" width="768" height="768" loading="lazy" decoding="async"
+                alt="A library drawn in ink with a rounded orange roof and an exposed staircase.">
+              <span class="design-studio__version">Base model</span>
+            </div>
+            <div>
+              <img src="../media/design-studio-library-lora.webp" width="768" height="768" loading="lazy" decoding="async"
+                alt="A library with angular orange roof planes, a diagonal staircase, and fine hatching.">
+              <span class="design-studio__version">With shared LoRA</span>
+            </div>
+          </div>
+          <figcaption><strong>Library.</strong> The roof breaks into angled planes while the exterior stair remains visible.</figcaption>
+        </figure>
+        <figure class="portfolio-shot">
+          <div class="design-studio__pair">
+            <div>
+              <img src="../media/design-studio-ring-base.webp" width="768" height="768" loading="lazy" decoding="async"
+                alt="An ink illustration of a broad copper band with layered metal surfaces.">
+              <span class="design-studio__version">Base model</span>
+            </div>
+            <div>
+              <img src="../media/design-studio-ring-lora.webp" width="768" height="768" loading="lazy" decoding="async"
+                alt="A copper ring with angular folded surfaces rising above the band.">
+              <span class="design-studio__version">With shared LoRA</span>
+            </div>
+          </div>
+          <figcaption><strong>Copper ring.</strong> Angular folds rise from the band, echoing the library roof.</figcaption>
+        </figure>
+      </div>
+      <ul class="portfolio-links">
+        <li><a class="text-link" href="https://galactus06.github.io/omniverse-labs-omnifold/projects/design-studio/" target="_blank" rel="noopener noreferrer">View the lab’s experiments</a></li>
+        <li><a class="text-link" href="https://huggingface.co/spaces/GALACTUS06/omniverse-design-studio" target="_blank" rel="noopener noreferrer">Models and Colab notebook</a></li>
+      </ul>
+    </section>
+
     <section class="project-directory" aria-labelledby="related-title">
       <h2 id="related-title">Explore more lab work</h2>
       <article class="project-directory__item">
@@ -112,15 +162,6 @@
         </div>
         <div class="project-directory__links">
           <a class="text-link" href="https://galactus06.github.io/kinetic-vpl-studio/" target="_blank" rel="noopener noreferrer">Try Kinetic VPL Studio</a>
-        </div>
-      </article>
-      <article class="project-directory__item">
-        <div>
-          <h3>OMNIVERSE Design Studio</h3>
-          <p>Compare how style adapters change architecture and jewelry images with the prompt and seed held fixed.</p>
-        </div>
-        <div class="project-directory__links">
-          <a class="text-link" href="https://galactus06.github.io/omniverse-labs-omnifold/projects/design-studio/" target="_blank" rel="noopener noreferrer">View image comparisons</a>
         </div>
       </article>
     </section>
