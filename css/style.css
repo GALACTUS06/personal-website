@@ -740,42 +740,59 @@ ul { list-style: none; }
 }
 .project-card__link--ghost:hover { color: var(--color-accent); }
 
-.lab-site { grid-column: 1 / -1; }
-.lab-site:hover { transform: none; }
-.lab-site__entry {
+.lab-feature {
+  padding-block: clamp(2.25rem, 5.2vw, 4.75rem);
+  border-block: 1px solid var(--color-line);
+}
+
+.lab-feature__inner {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  color: var(--color-ink);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
 }
-.lab-site__entry:hover { color: var(--color-ink); }
-.lab-site__entry > img {
+
+.lab-feature .section__title {
+  font-size: clamp(1.95rem, 4.6vw, 3.65rem);
+  line-height: 1.08;
+}
+
+.lab-feature__description {
+  max-width: 43ch;
+  margin-top: 0.9rem;
+  color: var(--color-ink-soft);
+}
+
+.lab-feature__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+  margin-top: 1.2rem;
+}
+
+.lab-feature__links a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.lab-feature__links .btn--primary:hover { background: var(--color-navy); }
+
+.lab-feature__image img {
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: #090c11;
+  height: auto;
+  border-radius: var(--radius-sm);
 }
-.lab-site__entry .project-card__body { justify-content: center; align-items: flex-start; }
-.lab-site__entry h3 { font-size: 1.65rem; }
-.lab-site__entry:focus-visible, .lab-site__preview summary:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: -4px;
+
+.lab-feature__image figcaption {
+  margin-top: 0.5rem;
+  color: var(--color-ink-soft);
+  font-size: 0.83rem;
+  line-height: 1.5;
 }
-.lab-site__preview { border-top: 1px solid var(--color-line); }
-.lab-site__preview summary {
-  padding: 0.8rem 1.6rem;
-  color: var(--color-accent);
-  font-weight: 600;
-  cursor: pointer;
-}
-.lab-site__preview iframe {
-  display: block;
-  width: 100%;
-  height: min(70vh, 42rem);
-  border: 0;
-}
+
 @media (max-width: 700px) {
-  .lab-site__entry { grid-template-columns: 1fr; }
-  .lab-site__entry > img { height: auto; }
+  .lab-feature__inner { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ============ EXPERIENCE ============ */

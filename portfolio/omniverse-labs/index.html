@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zicheng Liu’s work with OMNIVERSE LABS on interactive navigation and browser tools for live performance.">
+  <title>My work with OMNIVERSE LABS | Zicheng Liu</title>
+  <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../portfolio.css">
+</head>
+<body class="portfolio-page">
+  <a class="portfolio-skip" href="#main">Skip to the case study</a>
+  <header class="site-header portfolio-header">
+    <nav class="nav container" aria-label="Site navigation">
+      <a class="nav__logo" href="../../" aria-label="Zicheng Liu, home">
+        <img class="nav__logo-mark" src="../../assets/logo.svg" alt="" width="38" height="38">
+        <span>Zicheng Liu</span>
+      </a>
+      <a class="nav__link" href="../">Portfolio</a>
+    </nav>
+  </header>
+
+  <main class="container portfolio-main lab-case" id="main" tabindex="-1">
+    <p class="lab-case__back"><a class="text-link" href="../#omniverse-labs">Back to selected work</a></p>
+    <header class="portfolio-intro lab-case__intro">
+      <p class="section__eyebrow">Creative technology collaboration</p>
+      <h1>My work with OMNIVERSE LABS</h1>
+      <div class="portfolio-author-copy">
+        <p>OMNIVERSE LABS explores how computational media can support artistic experiments, public culture, and learning. Its program also proposes residencies and development support for artists.</p>
+        <p class="lab-case__role"><strong>My role.</strong> Under Professor Phillip Baldwin’s direction, I contributed to OMNIFOLD’s interactive navigation and helped develop three browser tools for live performance.</p>
+      </div>
+      <ul class="portfolio-links">
+        <li><a class="text-link" href="https://galactus06.github.io/omniverse-labs-omnifold/" target="_blank" rel="noopener noreferrer">Visit the lab</a></li>
+      </ul>
+    </header>
+
+    <section class="portfolio-project portfolio-secondary" id="luma-map" aria-labelledby="luma-title">
+      <div>
+        <header class="portfolio-project-header">
+          <h2 id="luma-title">Luma-Map Studio</h2>
+          <p>Projection rehearsal</p>
+        </header>
+        <div class="portfolio-author-copy">
+          <p>How do you project a dancer onto a facade and keep the windows dark? In the browser rehearsal, a projection designer can fit the image to individual wall panels, mask the openings, and time a sequence of cues.</p>
+          <p>Try the built-in <strong>Dancer silhouette</strong> cue. The studio’s separate projection window leaves the editing guides on the operator’s screen.</p>
+        </div>
+        <ul class="portfolio-links">
+          <li><a class="text-link" href="https://galactus06.github.io/luma-map-studio/" target="_blank" rel="noopener noreferrer">Try the facade study</a></li>
+        </ul>
+      </div>
+      <figure class="portfolio-shot facade-comparison">
+        <div class="facade-comparison__frame facade-comparison__frame--on">
+          <img src="../media/luma-map-masks-on.webp" width="1280" height="720" decoding="async"
+            alt="The projection cuts to black over two windows and a doorway, obscuring parts of the dancer.">
+          <span class="facade-comparison__label">Masks on</span>
+        </div>
+        <div class="facade-comparison__frame facade-comparison__frame--off">
+          <img src="../media/luma-map-masks-off.webp" width="1280" height="720" decoding="async"
+            alt="The dancer and the projected image extend across the window and doorway areas.">
+          <span class="facade-comparison__label">Masks off</span>
+        </div>
+        <fieldset class="facade-comparison__controls">
+          <legend>Compare the projection masks</legend>
+          <label><input type="radio" id="masks-off" name="projection-masks"> Masks off</label>
+          <label><input type="radio" id="masks-on" name="projection-masks" checked> Masks on</label>
+        </fieldset>
+        <figcaption>Two windows and a doorway in the same frame of Luma-Map Studio’s sample rehearsal.</figcaption>
+      </figure>
+    </section>
+
+    <section class="portfolio-project portfolio-secondary" id="omnifold" aria-labelledby="omnifold-title">
+      <div>
+        <header class="portfolio-project-header">
+          <h2 id="omnifold-title">OMNIFOLD</h2>
+          <p>Website and computational artwork</p>
+        </header>
+        <div class="portfolio-author-copy">
+          <p>The lab’s first project begins with a point. As you scroll, it unfolds into a line and a surface before four moving forms become entrances to the lab’s branches.</p>
+          <p>Each control follows its form. Select one with a pointer or a keyboard to read its introduction and enter the branch.</p>
+        </div>
+        <ul class="portfolio-links">
+          <li><a class="text-link" href="https://galactus06.github.io/omniverse-labs-omnifold/#worlds" target="_blank" rel="noopener noreferrer">Explore the branch navigation</a></li>
+          <li><a class="text-link" href="https://galactus06.github.io/omniverse-labs-omnifold/projects/the-omnifold/" target="_blank" rel="noopener noreferrer">Try the geometry study</a></li>
+        </ul>
+      </div>
+      <figure class="portfolio-shot">
+        <img src="../media/omnifold-branches.webp" width="1100" height="695" loading="lazy" decoding="async"
+          alt="On a dark background, four labeled luminous forms serve as the branch selector.">
+        <figcaption>OMNIFOLD’s branch selector shows LAB, PUBLIC, EDUCATION, and RESIDENCY / DEVELOPMENT.</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-directory" aria-labelledby="related-title">
+      <h2 id="related-title">Explore more lab work</h2>
+      <article class="project-directory__item">
+        <div>
+          <h3>Omniverse Motion Lab</h3>
+          <p>Replay a movement phrase through a particle field or a flow grid.</p>
+        </div>
+        <div class="project-directory__links">
+          <a class="text-link" href="https://galactus06.github.io/omniverse-motion-lab/" target="_blank" rel="noopener noreferrer">Try Motion Lab</a>
+        </div>
+      </article>
+      <article class="project-directory__item">
+        <div>
+          <h3>Kinetic VPL Studio</h3>
+          <p>Route simulated movement and sensor signals into live image and sound.</p>
+        </div>
+        <div class="project-directory__links">
+          <a class="text-link" href="https://galactus06.github.io/kinetic-vpl-studio/" target="_blank" rel="noopener noreferrer">Try Kinetic VPL Studio</a>
+        </div>
+      </article>
+      <article class="project-directory__item">
+        <div>
+          <h3>OMNIVERSE Design Studio</h3>
+          <p>Compare how style adapters change architecture and jewelry images with the prompt and seed held fixed.</p>
+        </div>
+        <div class="project-directory__links">
+          <a class="text-link" href="https://galactus06.github.io/omniverse-labs-omnifold/projects/design-studio/" target="_blank" rel="noopener noreferrer">View image comparisons</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="container portfolio-footer">
+    <a href="../#omniverse-labs">Back to Portfolio</a>
+    <a href="../../projects/#omniverse-tools">Browse the project directory</a>
+  </footer>
+</body>
+</html>
