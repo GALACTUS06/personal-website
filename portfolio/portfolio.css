@@ -334,7 +334,18 @@
   font-weight: 600;
 }
 
+.bei-bi-balance { grid-column: 1 / -1; }
+.bei-bi-balance summary {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--color-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .rank-chart {
+  max-width: 48rem;
+  margin-top: 0.75rem;
   --position-column: 4.65rem;
   --rate-column: 3.1rem;
   --column-gap: 0.75rem;
