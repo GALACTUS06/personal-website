@@ -26,7 +26,7 @@ Personal Website/
 │   ├── project-rule72.png  # Project banner: multi-agent demo
 │   ├── project-icarus.png          # Project banner: Icarus canvas game
 │   ├── project-beyond-tuition.png  # Project banner: Beyond-Tuition dashboard
-│   ├── project-pj-go.png           # Project banner: PJ Go harbor view
+│   ├── project-pj-go.png           # Project banner: Beyond the Harbor view
 │   ├── project-beibi.svg           # Project banner: BEI BI game
 │   ├── project-atlas.png           # Project banner: D3 player value dashboard
 │   ├── github.svg                  # GitHub logo (contact section)
