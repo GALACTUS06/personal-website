@@ -157,50 +157,55 @@
       <div>
         <header class="portfolio-project-header">
           <h2 id="bei-bi-title">BEI BI</h2>
-          <p>Multiplayer browser-game prototype</p>
+          <p>Four-player card game for studying negotiation</p>
         </header>
-        <p class="portfolio-author-copy">BEI BI started as a card game I came up with in elementary school. I used AI-assisted coding to turn it into a browser game and explore how AI could support game design, development, and testing.</p>
+        <div class="portfolio-author-copy">
+          <p>BEI BI started as a card game I came up with in elementary school. I used AI-assisted coding to bring it to the browser. Four players keep their hands hidden, talk to the table, and try to be the last one standing.</p>
+          <p>A truce runs to the end of the current round unless one partner breaks it. The research edition lets me keep a model’s seat and opening hand fixed, change its opponents, and compare which truces it accepts and whom it attacks. The replay records the agreement and the move that follows.</p>
+        </div>
+        <ul class="portfolio-links">
+          <li><a class="text-link" href="https://galactus06.github.io/bei-bi-research/" target="_blank" rel="noopener noreferrer">Play BEI BI</a></li>
+          <li><a class="text-link" href="https://galactus06.github.io/bei-bi-research/?view=replay" target="_blank" rel="noopener noreferrer">Replay the truce</a></li>
+          <li><a class="text-link" href="https://github.com/GALACTUS06/bei-bi-research/blob/v1.0.0-rc.2/balance/report.md" target="_blank" rel="noopener noreferrer">Read the balance study</a></li>
+        </ul>
       </div>
-      <figure class="rank-chart" aria-labelledby="bei-bi-rank-title" aria-describedby="bei-bi-rank-sample bei-bi-rank-note">
-        <figcaption>
-          <h3 id="bei-bi-rank-title">Last-place rate by turn position</h3>
-          <p id="bei-bi-rank-sample">150 bot games · 6 players · 50 HP · Combined-score strategy</p>
-        </figcaption>
-        <div class="rank-chart__scale" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span></div>
-        <ol class="rank-chart__list">
-          <li class="rank-chart__row">
-            <span>Position 1</span>
-            <span class="rank-chart__track" aria-hidden="true"><span class="rank-chart__bar" style="--rate: 38%"></span></span>
-            <strong>38.0%</strong>
-          </li>
-          <li class="rank-chart__row">
-            <span>Position 2</span>
-            <span class="rank-chart__track" aria-hidden="true"><span class="rank-chart__bar" style="--rate: 22.7%"></span></span>
-            <strong>22.7%</strong>
-          </li>
-          <li class="rank-chart__row">
-            <span>Position 3</span>
-            <span class="rank-chart__track" aria-hidden="true"><span class="rank-chart__bar" style="--rate: 16%"></span></span>
-            <strong>16.0%</strong>
-          </li>
-          <li class="rank-chart__row">
-            <span>Position 4</span>
-            <span class="rank-chart__track" aria-hidden="true"><span class="rank-chart__bar" style="--rate: 8%"></span></span>
-            <strong>8.0%</strong>
-          </li>
-          <li class="rank-chart__row">
-            <span>Position 5</span>
-            <span class="rank-chart__track" aria-hidden="true"><span class="rank-chart__bar" style="--rate: 5.3%"></span></span>
-            <strong>5.3%</strong>
-          </li>
-          <li class="rank-chart__row">
-            <span>Position 6</span>
-            <span class="rank-chart__track" aria-hidden="true"><span class="rank-chart__bar" style="--rate: 10%"></span></span>
-            <strong>10.0%</strong>
-          </li>
-        </ol>
-        <p class="rank-chart__note" id="bei-bi-rank-note">Win rates miss which positions are most often eliminated first. A follow-up would test adding an end-of-turn refill alongside the current start-of-turn refill.</p>
+      <figure class="portfolio-shot">
+        <img src="media/bei-bi-replay.webp" width="1031" height="458" loading="lazy" decoding="async" alt="Four seats surround the table. P2 plays the queen of diamonds against P3 on the second turn of round one.">
+        <figcaption>In the scripted example, P2 accepts P3’s truce, then attacks P3 with the queen of diamonds. Choose <strong>Next pact event</strong> twice in the replay to see both moves.</figcaption>
       </figure>
+      <details class="bei-bi-balance">
+        <summary>Seat balance across 4,096 test deals</summary>
+        <figure class="rank-chart" aria-labelledby="bei-bi-rank-title" aria-describedby="bei-bi-rank-sample bei-bi-rank-note">
+          <figcaption>
+            <h3 id="bei-bi-rank-title">Which seat was eliminated first?</h3>
+            <p id="bei-bi-rank-sample">Research edition RC2 · 4,096 fresh deals · 75 starting HP · One opening action per seat · All four bots used the same scripted attack scorer (“corrected scorer”).</p>
+          </figcaption>
+          <div class="rank-chart__scale" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span></div>
+          <ol class="rank-chart__list">
+            <li class="rank-chart__row">
+              <span>P1 (first)</span>
+              <span class="rank-chart__track" aria-hidden="true"><span class="rank-chart__bar" style="--rate: 31.10%"></span></span>
+              <strong>31.10%</strong>
+            </li>
+            <li class="rank-chart__row">
+              <span>P2</span>
+              <span class="rank-chart__track" aria-hidden="true"><span class="rank-chart__bar" style="--rate: 25.54%"></span></span>
+              <strong>25.54%</strong>
+            </li>
+            <li class="rank-chart__row">
+              <span>P3</span>
+              <span class="rank-chart__track" aria-hidden="true"><span class="rank-chart__bar" style="--rate: 19.07%"></span></span>
+              <strong>19.07%</strong>
+            </li>
+            <li class="rank-chart__row">
+              <span>P4</span>
+              <span class="rank-chart__track" aria-hidden="true"><span class="rank-chart__bar" style="--rate: 24.29%"></span></span>
+              <strong>24.29%</strong>
+            </li>
+          </ol>
+          <p class="rank-chart__note" id="bei-bi-rank-note">With equal odds, each seat would finish last 25% of the time. Across seven bot lineups and 28,672 validation games, the four-player rules missed the study’s overall seat-balance target.</p>
+        </figure>
+      </details>
     </section>
 
     <section class="portfolio-project portfolio-secondary" id="icarus" aria-labelledby="icarus-title">
