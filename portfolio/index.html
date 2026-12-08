@@ -33,68 +33,72 @@
     <section class="portfolio-project portfolio-feature" id="social-tour" aria-labelledby="social-tour-title">
       <header class="portfolio-project-header">
         <h2 id="social-tour-title">Social Tour Simulator</h2>
-        <p>Multiview simulation for social group detection</p>
-        <p class="portfolio-role"><strong>My role</strong> · Designed the seven-camera layout and the walking-route planning approach, with AI-assisted implementation.</p>
+        <p>Two strangers can walk closer together than two friends. How can a vision model tell who’s together?</p>
+        <p class="portfolio-role"><strong>My role</strong> · I plan how groups move from one activity to the next and design the walking routes and camera layout. I built the simulator with AI coding assistance.</p>
       </header>
 
-      <div class="demo">
-        <figure class="demo__figure">
-          <div class="demo__screen">
-            <a class="demo__launch" href="media/rv029.mp4" data-demo-play>
-              <img src="media/rv029-poster.webp" width="1920" height="1080" alt="" fetchpriority="high">
-              <span class="demo__button">Play 20-second demo</span>
-            </a>
-            <video class="demo__video" controls playsinline preload="none" poster="media/rv029-poster.webp" aria-label="Social Tour Simulator, seven synchronized views with trajectories" aria-describedby="demo-caption" hidden></video>
+      <div class="tour" aria-label="Social Tour Simulator recordings" role="group">
+        <div class="tour__bar">
+          <div class="tour__scenes" role="group" aria-label="Choose a recorded scene">
+            <a href="media/boulevard-lunch-rush.mp4" data-people="128">Boulevard Lunch Rush</a>
+            <a href="media/after-the-matinee.mp4" data-people="100">After the Matinee</a>
           </div>
-          <figcaption id="demo-caption">Two ego views, four floating views, and one overhead view. The bottom row pairs the overhead image with the trajectory overlay.</figcaption>
-          <p class="demo__error" role="status" hidden>Playback is unavailable in this browser. <a href="media/rv029.mp4">Open the MP4</a>.</p>
-        </figure>
-
-        <dl class="demo__facts">
-          <div><dt>Recorded run</dt><dd><code>rv029</code></dd></div>
-          <div><dt>People</dt><dd>8</dd></div>
-          <div><dt>Synchronized views</dt><dd>7</dd></div>
-          <div><dt>Duration</dt><dd>20 seconds</dd></div>
-        </dl>
-      </div>
-
-      <div class="portfolio-detail">
-        <div class="portfolio-method">
-          <h3>Camera selection</h3>
-          <ol class="method-steps">
-            <li><strong>Screen candidate views</strong><span>Projected skeleton size</span></li>
-            <li><strong>Check rendered visibility</strong><span>Person masks and depth</span></li>
-          </ol>
-          <div class="portfolio-author-copy">
-            <p>I chose two egocentric views for the walking tour, four floating views to observe particular groups in more detail, and an overhead view with a trajectory overlay for the whole scene. The two egocentric cameras are independent sensors that follow planned routes frame by frame at pedestrian eye height, with a small vertical bob to simulate a walking gait.</p>
-            <p>A person inside the frame can still be occluded or too small to distinguish. The planner screens candidate floating views using projected skeleton size, then checks rendered depth and person-ID masks for visibility. In <code>rv029</code>, all four floating views recorded zero measured near-camera obstruction from static geometry, and all eight person IDs appeared across the six non-overhead views.</p>
-          </div>
-          <p class="portfolio-limit">Whether training with this synthetic data improves social group detection on real videos remains untested.</p>
+          <span class="tour__meta" aria-live="polite"></span>
         </div>
 
-        <div class="portfolio-visuals">
-          <div class="portfolio-image-pair" role="group" aria-label="RGB and person-ID preview from the same simulated frame">
-            <figure>
-              <img src="media/rv029-rgb.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Floating-camera frame with three simulated pedestrians on a paved plaza.">
-              <figcaption>Rendered RGB frame</figcaption>
-            </figure>
-            <figure>
-              <img src="media/rv029-person-ids.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The same frame with each visible person shown in a separate color on black.">
-              <figcaption>Person-ID preview · Same frame</figcaption>
-            </figure>
+        <div class="tour__explorer" hidden>
+          <div class="tour__visual">
+            <div class="tour__player">
+              <div class="tour__screen">
+                <video muted playsinline preload="none" disablepictureinpicture aria-label="Silent simulation recording"></video>
+                <button class="tour__overlay" type="button" aria-label="Play scene" tabindex="-1">
+                  <span>Play scene</span>
+                </button>
+              </div>
+              <div class="tour__transport">
+                <button class="tour__play" type="button" aria-label="Play scene"></button>
+                <input class="tour__seek" type="range" aria-label="Scene time in seconds" min="0" max="20" step="0.01" value="0">
+                <span class="tour__clock">0.0 / 20 s</span>
+                <button class="tour__expand" type="button" aria-label="Enter fullscreen" hidden>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9V3H9 M15 3H21V9 M21 15V21H15 M9 21H3V15"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="tour__views" role="group" aria-label="Compare views at the same instant">
+              <button type="button" data-view="group"><canvas width="240" height="135" aria-hidden="true"></canvas>Group</button>
+              <button type="button" data-view="0"><canvas width="240" height="135" aria-hidden="true"></canvas>Street</button>
+              <button type="button" data-view="2"><canvas width="240" height="135" aria-hidden="true"></canvas>Person IDs</button>
+              <button type="button" data-view="8"><canvas width="240" height="135" aria-hidden="true"></canvas>Paths</button>
+              <button type="button" data-view="grid"><canvas width="240" height="135" aria-hidden="true"></canvas>Full grid</button>
+            </div>
+            <p class="tour__caption" aria-live="polite"></p>
+            <p role="status" class="tour__error" hidden>Playback paused. <a class="text-link" href="media/boulevard-lunch-rush.mp4">Open this recording directly</a>.</p>
           </div>
-          <div class="portfolio-image-pair" role="group" aria-label="Overhead view and trajectories at eight seconds">
-            <figure>
-              <img src="media/rv029-topdown.webp" width="640" height="320" loading="lazy" decoding="async" alt="Overhead view of a simulated street and plaza with pedestrians at the edges.">
-              <figcaption>Overhead view · 0:08</figcaption>
-            </figure>
-            <figure>
-              <img src="media/rv029-paths.webp" width="640" height="320" loading="lazy" decoding="async" alt="The same overhead view with colored trajectories following the sidewalks and plaza.">
-              <figcaption>Trajectory overlay · 0:08</figcaption>
-            </figure>
+
+          <div class="tour__plan">
+            <h3>Group timelines</h3>
+            <p>Choose a group to follow it, or an action to play from its start.</p>
+            <div class="tour__tracks"></div>
+            <a class="tour__file text-link" href="media/boulevard-lunch-rush.mp4">Open full MP4</a>
           </div>
         </div>
       </div>
+
+      <div class="tour__notes">
+        <div>
+          <h3>Planning an encounter</h3>
+          <p>I use the simulator as a playground for social group detection. To plan an encounter, I choose who is together, where they meet and what they do next. I can then change the timing, crowd density or viewpoint and see which clues remain visible.</p>
+          <p>At the café, two coworkers finish a game of rock-paper-scissors, give a thumbs-up and start talking. They keep the same group ID through all three actions.</p>
+        </div>
+        <div>
+          <h3>What the camera misses</h3>
+          <p>When a passerby blocks someone from view, their mask can disappear while their path and group membership remain in the simulation. This lets me compare what happened with what a model could see.</p>
+          <p>For both scenes, I exported person-ID masks, group membership, trajectories and camera poses alongside the video. The six perspective views also have depth in meters. For training, I can pair each visible person’s mask with the group they belong to.</p>
+        </div>
+      </div>
+      <p class="tour__limits"><strong>Work in progress.</strong> These scenes combine simulated walking with scripted encounters and recorded gestures. I’m exploring how much of an encounter can emerge from the simulation itself. Measuring whether these training examples improve group detection on real walking-tour footage is a future experiment.</p>
 
       <p class="portfolio-credits">
         Credits · <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Lim_Event-Driven_Storytelling_with_Multiple_Lifelike_Humans_in_a_3D_Scene_ICCV_2025_paper.html" target="_blank" rel="noopener noreferrer">Event-Driven Storytelling</a> (Lim et al.)
