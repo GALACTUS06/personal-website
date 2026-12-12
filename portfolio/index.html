@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="portfolio.css">
-  <script src="portfolio.js" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=20261212">
+  <script src="portfolio.js?v=20261212" defer></script>
 </head>
 <body class="portfolio-page">
   <a class="portfolio-skip" href="#main">Skip to selected work</a>
@@ -33,15 +33,16 @@
     <section class="portfolio-project portfolio-feature" id="social-tour" aria-labelledby="social-tour-title">
       <header class="portfolio-project-header">
         <h2 id="social-tour-title">Social Tour Simulator</h2>
-        <p>Two strangers can walk closer together than two friends. How can a vision model tell who’s together?</p>
-        <p class="portfolio-role"><strong>My role</strong> · I plan how groups move from one activity to the next and design the walking routes and camera layout. I built the simulator with AI coding assistance.</p>
+        <p>How can a vision model tell who’s together when strangers walk between friends?</p>
+        <p class="portfolio-role"><strong>My role</strong> · I design group interactions, pedestrian routes and camera paths. I built the simulator with AI coding assistance.</p>
       </header>
 
       <div class="tour" aria-label="Social Tour Simulator recordings" role="group">
         <div class="tour__bar">
           <div class="tour__scenes" role="group" aria-label="Choose a recorded scene">
-            <a href="media/boulevard-lunch-rush.mp4" data-people="128">Boulevard Lunch Rush</a>
-            <a href="media/after-the-matinee.mp4" data-people="100">After the Matinee</a>
+            <a href="media/market-close-pass-film.mp4" data-people="49">Market Close Pass</a>
+            <a href="media/boulevard-lunch-rush-film.mp4" data-people="128">Boulevard Lunch Rush</a>
+            <a href="media/after-the-matinee-film.mp4" data-people="100">After the Matinee</a>
           </div>
           <span class="tour__meta" aria-live="polite"></span>
         </div>
@@ -67,38 +68,71 @@
               </div>
             </div>
             <div class="tour__views" role="group" aria-label="Compare views at the same instant">
+              <button type="button" data-view="film"><img src="media/market-close-pass-film.webp" alt="" width="240" height="135">Film</button>
               <button type="button" data-view="group"><canvas width="240" height="135" aria-hidden="true"></canvas>Group</button>
               <button type="button" data-view="0"><canvas width="240" height="135" aria-hidden="true"></canvas>Street</button>
-              <button type="button" data-view="2"><canvas width="240" height="135" aria-hidden="true"></canvas>Person IDs</button>
+              <button type="button" data-view="2" aria-label="Person IDs"><canvas width="240" height="135" aria-hidden="true"></canvas><span>Person </span>IDs</button>
               <button type="button" data-view="8"><canvas width="240" height="135" aria-hidden="true"></canvas>Paths</button>
-              <button type="button" data-view="grid"><canvas width="240" height="135" aria-hidden="true"></canvas>Full grid</button>
+              <button type="button" data-view="grid"><canvas width="240" height="135" aria-hidden="true"></canvas><span>Full </span>Grid</button>
             </div>
             <p class="tour__caption" aria-live="polite"></p>
-            <p role="status" class="tour__error" hidden>Playback paused. <a class="text-link" href="media/boulevard-lunch-rush.mp4">Open this recording directly</a>.</p>
+            <p role="status" class="tour__error" hidden>Playback paused. <a class="text-link" href="media/market-close-pass-film.mp4">Open this recording directly</a>.</p>
           </div>
 
           <div class="tour__plan">
             <h3>Group timelines</h3>
-            <p>Choose a group to follow it, or an action to play from its start.</p>
+            <p>Follow a group or play from the start of an action.</p>
             <div class="tour__tracks"></div>
-            <a class="tour__file text-link" href="media/boulevard-lunch-rush.mp4">Open full MP4</a>
+            <a class="tour__file text-link" href="media/market-close-pass-film.mp4">Open film</a>
+            <a class="tour__file text-link" href="media/market-close-pass.mp4">Open full grid</a>
           </div>
+        </div>
+      </div>
+
+      <div class="frame-study" id="market-visibility" aria-labelledby="frame-study-title" role="group">
+        <div class="frame-study__header">
+          <h3 id="frame-study-title">What does the street camera miss?</h3>
+          <div class="frame-study__choices" role="group" aria-label="Choose a moment in Market Close Pass" hidden>
+            <button type="button" data-moment="photo" aria-pressed="false">Photo <span>5.50 s</span></button>
+            <button type="button" data-moment="hug" aria-pressed="false">Hug <span>12.50 s</span></button>
+            <button type="button" data-moment="high-five" aria-pressed="true">High-five <span>18.75 s</span></button>
+          </div>
+        </div>
+        <div class="frame-study__pair">
+          <figure>
+            <img src="media/market-high-five.webp" width="1080" height="608" loading="lazy" alt="Two friends in white and teal meet palms as shoppers pass them.">
+            <figcaption><span>Elevated camera 3</span> <strong>73,736 pixels</strong></figcaption>
+          </figure>
+          <figure>
+            <img src="media/market-high-five-street.webp" width="1080" height="608" loading="lazy" alt="Shoppers fill the street-level view, almost completely hiding the two friends.">
+            <figcaption><span>Street camera 1</span> <strong>13 pixels</strong></figcaption>
+          </figure>
+        </div>
+        <p class="frame-study__reading" aria-live="polite" aria-atomic="true"><strong>Market Close Pass · Frame 450</strong> At 18.75 seconds, two friends high-five. The street camera records 13 pixels of one friend and none of the other.</p>
+        <div class="frame-study__footer">
+          <p class="frame-study__source">The frame index counts pixels belonging to the same group in each original 1920 × 1080 view.</p>
+          <button class="frame-study__open text-link" type="button" hidden>Open this frame in the player ↑</button>
         </div>
       </div>
 
       <div class="tour__notes">
         <div>
           <h3>Planning an encounter</h3>
-          <p>I use the simulator as a playground for social group detection. To plan an encounter, I choose who is together, where they meet and what they do next. I can then change the timing, crowd density or viewpoint and see which clues remain visible.</p>
-          <p>At the café, two coworkers finish a game of rock-paper-scissors, give a thumbs-up and start talking. They keep the same group ID through all three actions.</p>
+          <p>In the market, two friends play rock-paper-scissors, give a thumbs-up and high-five. I schedule those actions for the pair, then route other groups past them. The friends keep the same group ID even when they disappear from view.</p>
+          <p>I use the simulator as a playground for social group detection. The timeline connects each person’s actions and path to their group. For training, I can pair the original camera frames with group labels, person masks, depth and camera poses.</p>
         </div>
         <div>
-          <h3>What the camera misses</h3>
-          <p>When a passerby blocks someone from view, their mask can disappear while their path and group membership remain in the simulation. This lets me compare what happened with what a model could see.</p>
-          <p>For both scenes, I exported person-ID masks, group membership, trajectories and camera poses alongside the video. The six perspective views also have depth in meters. For training, I can pair each visible person’s mask with the group they belong to.</p>
+          <h3>How often do walkers pass close by?</h3>
+          <p>Of these three recordings, the market has the fewest people. It also has the highest share of walkers passing close to a group interaction.</p>
+          <ul class="tour-density" aria-label="Walkers who passed close to at least one encounter, by recording">
+            <li><span>Market Close Pass</span><strong>35 of 40</strong><meter min="0" max="40" value="35" aria-label="Market Close Pass">87.5%</meter></li>
+            <li><span>Boulevard Lunch Rush</span><strong>15 of 102</strong><meter min="0" max="102" value="15" aria-label="Boulevard Lunch Rush">14.7%</meter></li>
+            <li><span>After the Matinee</span><strong>4 of 83</strong><meter min="0" max="83" value="4" aria-label="After the Matinee">4.8%</meter></li>
+          </ul>
+          <p class="tour-density__key">I counted each passerby once if they spent at least 0.5 seconds in total within 2.5 meters of anyone in an interaction group.</p>
         </div>
       </div>
-      <p class="tour__limits"><strong>Work in progress.</strong> These scenes combine simulated walking with scripted encounters and recorded gestures. I’m exploring how much of an encounter can emerge from the simulation itself. Measuring whether these training examples improve group detection on real walking-tour footage is a future experiment.</p>
+      <p class="tour__limits"><strong>Work in progress.</strong> I combine simulated walking with scripted encounters and recorded gestures. I’m exploring how interactions might emerge on their own. I want to test whether training on these scenes improves group detection in real walking-tour footage.</p>
 
       <p class="portfolio-credits">
         Credits · <a href="https://openaccess.thecvf.com/content/ICCV2025/html/Lim_Event-Driven_Storytelling_with_Multiple_Lifelike_Humans_in_a_3D_Scene_ICCV_2025_paper.html" target="_blank" rel="noopener noreferrer">Event-Driven Storytelling</a> (Lim et al.)
