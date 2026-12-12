@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="portfolio.css?v=20261212">
-  <script src="portfolio.js?v=20261212" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=20261212b">
+  <script src="portfolio.js?v=20261212b" defer></script>
 </head>
 <body class="portfolio-page">
   <a class="portfolio-skip" href="#main">Skip to selected work</a>
@@ -40,9 +40,9 @@
       <div class="tour" aria-label="Social Tour Simulator recordings" role="group">
         <div class="tour__bar">
           <div class="tour__scenes" role="group" aria-label="Choose a recorded scene">
-            <a href="media/market-close-pass-film.mp4" data-people="49">Market Close Pass</a>
-            <a href="media/boulevard-lunch-rush-film.mp4" data-people="128">Boulevard Lunch Rush</a>
-            <a href="media/after-the-matinee-film.mp4" data-people="100">After the Matinee</a>
+            <a href="media/market-close-pass.mp4" data-people="49">Market Close Pass</a>
+            <a href="media/boulevard-lunch-rush.mp4" data-people="128">Boulevard Lunch Rush</a>
+            <a href="media/after-the-matinee.mp4" data-people="100">After the Matinee</a>
           </div>
           <span class="tour__meta" aria-live="polite"></span>
         </div>
@@ -53,7 +53,7 @@
               <div class="tour__screen">
                 <video muted playsinline preload="none" disablepictureinpicture aria-label="Silent simulation recording"></video>
                 <button class="tour__overlay" type="button" aria-label="Play scene" tabindex="-1">
-                  <span>Play scene</span>
+                  <span>Play full grid</span>
                 </button>
               </div>
               <div class="tour__transport">
@@ -68,23 +68,23 @@
               </div>
             </div>
             <div class="tour__views" role="group" aria-label="Compare views at the same instant">
-              <button type="button" data-view="film"><img src="media/market-close-pass-film.webp" alt="" width="240" height="135">Film</button>
+              <button type="button" data-view="grid" aria-label="Full Grid"><canvas width="240" height="135" aria-hidden="true"></canvas><span>Full </span>Grid</button>
               <button type="button" data-view="group"><canvas width="240" height="135" aria-hidden="true"></canvas>Group</button>
               <button type="button" data-view="0"><canvas width="240" height="135" aria-hidden="true"></canvas>Street</button>
               <button type="button" data-view="2" aria-label="Person IDs"><canvas width="240" height="135" aria-hidden="true"></canvas><span>Person </span>IDs</button>
               <button type="button" data-view="8"><canvas width="240" height="135" aria-hidden="true"></canvas>Paths</button>
-              <button type="button" data-view="grid"><canvas width="240" height="135" aria-hidden="true"></canvas><span>Full </span>Grid</button>
+              <button type="button" data-view="film"><img src="media/market-close-pass-film.webp" alt="" width="240" height="135">Film</button>
             </div>
             <p class="tour__caption" aria-live="polite"></p>
-            <p role="status" class="tour__error" hidden>Playback paused. <a class="text-link" href="media/market-close-pass-film.mp4">Open this recording directly</a>.</p>
+            <p role="status" class="tour__error" hidden>Playback paused. <a class="text-link" href="media/market-close-pass.mp4">Open this recording directly</a>.</p>
           </div>
 
           <div class="tour__plan">
             <h3>Group timelines</h3>
             <p>Follow a group or play from the start of an action.</p>
             <div class="tour__tracks"></div>
-            <a class="tour__file text-link" href="media/market-close-pass-film.mp4">Open film</a>
-            <a class="tour__file text-link" href="media/market-close-pass.mp4">Open full grid</a>
+            <a class="tour__file text-link" data-recording="grid" href="media/market-close-pass.mp4">Open full grid</a>
+            <a class="tour__file text-link" data-recording="film" href="media/market-close-pass-film.mp4">Open film</a>
           </div>
         </div>
       </div>
@@ -92,11 +92,7 @@
       <div class="frame-study" id="market-visibility" aria-labelledby="frame-study-title" role="group">
         <div class="frame-study__header">
           <h3 id="frame-study-title">What does the street camera miss?</h3>
-          <div class="frame-study__choices" role="group" aria-label="Choose a moment in Market Close Pass" hidden>
-            <button type="button" data-moment="photo" aria-pressed="false">Photo <span>5.50 s</span></button>
-            <button type="button" data-moment="hug" aria-pressed="false">Hug <span>12.50 s</span></button>
-            <button type="button" data-moment="high-five" aria-pressed="true">High-five <span>18.75 s</span></button>
-          </div>
+          <div class="frame-study__choices" role="group" aria-label="Choose a moment" hidden></div>
         </div>
         <div class="frame-study__pair">
           <figure>
@@ -118,16 +114,16 @@
       <div class="tour__notes">
         <div>
           <h3>Planning an encounter</h3>
-          <p>In the market, two friends play rock-paper-scissors, give a thumbs-up and high-five. I schedule those actions for the pair, then route other groups past them. The friends keep the same group ID even when they disappear from view.</p>
+          <p class="tour__planning">In the market, two friends play rock-paper-scissors, give a thumbs-up and high-five. I schedule those actions for the pair, then route other groups past them. The friends keep the same group ID even when they disappear from view.</p>
           <p>I use the simulator as a playground for social group detection. The timeline connects each person’s actions and path to their group. For training, I can pair the original camera frames with group labels, person masks, depth and camera poses.</p>
         </div>
         <div>
           <h3>How often do walkers pass close by?</h3>
-          <p>Of these three recordings, the market has the fewest people. It also has the highest share of walkers passing close to a group interaction.</p>
+          <p class="tour-density__summary">The market has the fewest people of the three scenes, yet 35 of its 40 passersby come close to an interaction. That’s the highest share in these recordings.</p>
           <ul class="tour-density" aria-label="Walkers who passed close to at least one encounter, by recording">
-            <li><span>Market Close Pass</span><strong>35 of 40</strong><meter min="0" max="40" value="35" aria-label="Market Close Pass">87.5%</meter></li>
-            <li><span>Boulevard Lunch Rush</span><strong>15 of 102</strong><meter min="0" max="102" value="15" aria-label="Boulevard Lunch Rush">14.7%</meter></li>
-            <li><span>After the Matinee</span><strong>4 of 83</strong><meter min="0" max="83" value="4" aria-label="After the Matinee">4.8%</meter></li>
+            <li data-scene="market-close-pass" aria-current="true"><span>Market Close Pass</span><strong>35 of 40</strong><meter min="0" max="40" value="35" aria-label="Market Close Pass">87.5%</meter></li>
+            <li data-scene="boulevard-lunch-rush"><span>Boulevard Lunch Rush</span><strong>15 of 102</strong><meter min="0" max="102" value="15" aria-label="Boulevard Lunch Rush">14.7%</meter></li>
+            <li data-scene="after-the-matinee"><span>After the Matinee</span><strong>4 of 83</strong><meter min="0" max="83" value="4" aria-label="After the Matinee">4.8%</meter></li>
           </ul>
           <p class="tour-density__key">I counted each passerby once if they spent at least 0.5 seconds in total within 2.5 meters of anyone in an interaction group.</p>
         </div>

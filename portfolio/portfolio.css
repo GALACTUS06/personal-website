@@ -381,6 +381,7 @@
 }
 
 .frame-study__choices button {
+  white-space: nowrap;
   border-radius: 5px;
   padding: 0.5rem 0.85rem;
   min-height: 2.65rem;
@@ -445,6 +446,8 @@
 
 .tour-density { margin-block: 0.65rem; }
 .tour-density li {
+  --bar: var(--color-ink-faint);
+  color: var(--color-ink-soft);
   display: grid;
   align-items: center;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -453,6 +456,12 @@
   font-variant-numeric: tabular-nums;
 }
 .tour-density li + li { margin-top: 0.4rem; }
+.tour-density [aria-current="true"] {
+  --bar: var(--color-accent);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.tour-density [aria-current="true"] strong { color: var(--color-accent); }
 .tour-density meter {
   grid-column: 1 / -1;
   width: 100%;
@@ -464,8 +473,8 @@
   appearance: none;
 }
 .tour-density meter::-webkit-meter-bar { border: none; height: 100%; background: var(--color-bg-alt); }
-.tour-density meter::-webkit-meter-optimum-value { background: var(--color-accent); border-radius: 1rem; }
-.tour-density meter::-moz-meter-bar { background: var(--color-accent); border-radius: 1rem; }
+.tour-density meter::-webkit-meter-optimum-value { background: var(--bar); border-radius: 1rem; }
+.tour-density meter::-moz-meter-bar { background: var(--bar); border-radius: 1rem; }
 
 .tour__notes {
   display: grid;
@@ -766,6 +775,7 @@
 }
 
 @media (max-width: 390px) {
+  .frame-study__choices button { font-size: 0.75rem; }
   .tour__scenes a { font-size: 0.75rem; }
   .tour__actions { gap: 0.1rem; padding-left: 0; }
   .tour__actions button { font-size: 0.75rem; }
