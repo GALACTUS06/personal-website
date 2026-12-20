@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zicheng Liu’s work with OMNIVERSE LABS on interactive navigation, live performance tools, and a local image-making studio.">
+  <meta name="description" content="Zicheng Liu’s work with OMNIVERSE LABS on interactive navigation, live performance tools, and Design Studio’s experiments with architecture and jewelry.">
   <title>My work with OMNIVERSE LABS | Zicheng Liu</title>
   <link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/style.css">
-  <link rel="stylesheet" href="../portfolio.css">
+  <link rel="stylesheet" href="../portfolio.css?v=design-studio">
 </head>
 <body class="portfolio-page">
   <a class="portfolio-skip" href="#main">Skip to the case study</a>
@@ -31,7 +31,7 @@
       <h1>My work with OMNIVERSE LABS</h1>
       <div class="portfolio-author-copy">
         <p>OMNIVERSE LABS explores how computational media can support artistic experiments, public culture, and learning. Its program also proposes residencies and development support for artists.</p>
-        <p class="lab-case__role"><strong>My role.</strong> Under Professor Phillip Baldwin’s direction, I contributed to OMNIFOLD’s interactive navigation and helped develop three browser tools for live performance.</p>
+        <p class="lab-case__role"><strong>My role.</strong> Under Professor Phillip Baldwin’s direction, I worked on OMNIFOLD’s navigation, three browser tools for live performance, and a shared visual style for architecture and jewelry in <a class="text-link" href="#design-studio">Design Studio</a>.</p>
       </div>
       <ul class="portfolio-links">
         <li><a class="text-link" href="https://galactus06.github.io/omniverse-labs-omnifold/" target="_blank" rel="noopener noreferrer">Visit the lab</a></li>
@@ -99,10 +99,14 @@
         <header class="portfolio-project-header">
           <h2 id="design-studio-title">OMNIVERSE Design Studio</h2>
           <p>Can a library and a ring share a visual language?</p>
+          <ul class="portfolio-links">
+            <li><a class="text-link" href="#prompt-study">Compare three models</a></li>
+            <li><a class="text-link" href="https://galactus06.github.io/omniverse-labs-omnifold/projects/design-studio/" target="_blank" rel="noopener noreferrer">Original lab study</a></li>
+          </ul>
         </header>
         <div class="portfolio-author-copy">
           <p class="lab-case__role"><strong>My role.</strong> I chose the surreal look of early Stable Diffusion as the visual direction and proposed training a shared style LoRA to explore how the lab’s design language could carry from architecture to jewelry.</p>
-          <p>The local ComfyUI studio applies a style adapter trained on the lab’s past designs. Both examples use SD3 Medium and the same LoRA. Within each pair, the prompt and seed stay fixed while LoRA strength changes from 0 to 0.85.</p>
+          <p>Both pairs use SD3 Medium and the same LoRA, a small style adapter trained on the lab’s designs. Within each pair, the prompt and seed stay fixed while the adapter strength changes from 0 to 0.85.</p>
         </div>
       </div>
 
@@ -138,10 +142,78 @@
           <figcaption><strong>Copper ring.</strong> Angular folds rise from the band, echoing the library roof.</figcaption>
         </figure>
       </div>
-      <ul class="portfolio-links">
-        <li><a class="text-link" href="https://galactus06.github.io/omniverse-labs-omnifold/projects/design-studio/" target="_blank" rel="noopener noreferrer">View the lab’s experiments</a></li>
-        <li><a class="text-link" href="https://huggingface.co/spaces/GALACTUS06/omniverse-design-studio" target="_blank" rel="noopener noreferrer">Models and Colab notebook</a></li>
-      </ul>
+      <section class="portfolio-secondary prompt-study" id="prompt-study" aria-labelledby="prompt-title">
+        <div>
+          <h3 id="prompt-title">Does the last word change the drawing?</h3>
+          <div class="portfolio-author-copy">
+            <p>The pavilion brief ends with “The entire building is painted red.” We changed only the color, swapping “red” for “blue” at token 97 of 98.</p>
+            <p>CLIP reads text in sections of 75 content tokens. The notebook now encodes every section, so even the last word can influence the drawing.</p>
+          </div>
+          <div class="prompt-study__controls">
+            <fieldset>
+              <legend>Compare models</legend>
+              <label><input type="radio" name="pavilion" id="choose-sd3" checked> SD3 Medium</label>
+              <label><input type="radio" name="pavilion" id="choose-sd21"> SD 2.1</label>
+              <label><input type="radio" name="pavilion" id="choose-sd15"> SD 1.5</label>
+            </fieldset>
+            <label><input type="checkbox" id="short-prompt"> Use only the first 75 tokens</label>
+          </div>
+          <a class="text-link" href="https://huggingface.co/GALACTUS06/omniverse-design-sd15-lora/blob/main/BEGINNER_GUIDE.md#one-word-at-token-97" target="_blank" rel="noopener noreferrer">See the full prompt and settings</a>
+        </div>
+
+        <div class="prompt-study__results" aria-live="polite" aria-atomic="true">
+          <figure class="portfolio-shot" id="pavilion-sd3">
+            <div class="design-studio__pair">
+              <div>
+                <img class="prompt-study__full" src="../media/pavilion-sd3-red.webp" width="512" height="512" loading="lazy" alt="A red pavilion wall above a dark entrance and broad steps.">
+                <img class="prompt-study__short" src="../media/pavilion-sd3-short.webp" width="512" height="512" loading="lazy" alt="A black and white pavilion with a sweeping roof.">
+                <span class="design-studio__version">Red prompt</span>
+              </div>
+              <div>
+                <img class="prompt-study__full" src="../media/pavilion-sd3-blue.webp" width="512" height="512" loading="lazy" alt="A blue pavilion facade with a projecting canopy and shallow pool.">
+                <img class="prompt-study__short" src="../media/pavilion-sd3-short.webp" width="512" height="512" loading="lazy" alt="The same black and white pavilion.">
+                <span class="design-studio__version">Blue prompt</span>
+              </div>
+            </div>
+            <figcaption><strong>SD3 Medium.</strong> <span class="prompt-study__full">The facade changes from red to blue. The shape of the canopy changes too.</span><span class="prompt-study__short">The two drawings match pixel for pixel. The color word falls outside the first section.</span></figcaption>
+          </figure>
+          <figure class="portfolio-shot" id="pavilion-sd21">
+            <div class="design-studio__pair">
+              <div>
+                <img class="prompt-study__full" src="../media/pavilion-sd21-red.webp" width="512" height="512" loading="lazy" alt="A narrow stone entrance drawn in gray and brown, with little visible red.">
+                <img class="prompt-study__short" src="../media/pavilion-sd21-short.webp" width="512" height="512" loading="lazy" alt="A monochrome pavilion with columns above a broad staircase.">
+                <span class="design-studio__version">Red prompt</span>
+              </div>
+              <div>
+                <img class="prompt-study__full" src="../media/pavilion-sd21-blue.webp" width="512" height="512" loading="lazy" alt="A gray stone colonnade under a blue sky.">
+                <img class="prompt-study__short" src="../media/pavilion-sd21-short.webp" width="512" height="512" loading="lazy" alt="The same monochrome pavilion and staircase.">
+                <span class="design-studio__version">Blue prompt</span>
+              </div>
+            </div>
+            <figcaption><strong>SD 2.1.</strong> <span class="prompt-study__full">The brief asks for blue paint on the building. Most of the blue appears in the sky.</span><span class="prompt-study__short">The two drawings match pixel for pixel. The color word falls outside the first section.</span></figcaption>
+          </figure>
+          <figure class="portfolio-shot" id="pavilion-sd15">
+            <div class="design-studio__pair">
+              <div>
+                <img class="prompt-study__full" src="../media/pavilion-sd15-red.webp" width="512" height="512" loading="lazy" alt="One red panel among tall gray columns beneath a flat roof.">
+                <img class="prompt-study__short" src="../media/pavilion-sd15-short.webp" width="512" height="512" loading="lazy" alt="An ink drawing of a gray, flat-roofed pavilion with slender columns.">
+                <span class="design-studio__version">Red prompt</span>
+              </div>
+              <div>
+                <img class="prompt-study__full" src="../media/pavilion-sd15-blue.webp" width="512" height="512" loading="lazy" alt="Blue washes cover the columns, roof and sky around a single figure.">
+                <img class="prompt-study__short" src="../media/pavilion-sd15-short.webp" width="512" height="512" loading="lazy" alt="The same gray pavilion and slender columns.">
+                <span class="design-studio__version">Blue prompt</span>
+              </div>
+            </div>
+            <figcaption><strong>SD 1.5.</strong> <span class="prompt-study__full">Red picks out one vertical panel. Blue spreads across the columns, roof and sky.</span><span class="prompt-study__short">The two drawings match pixel for pixel. The color word falls outside the first section.</span></figcaption>
+          </figure>
+        </div>
+      </section>
+      <p class="portfolio-credits">Pavilion study · Windows · Seed 43281 · LoRA strength 0.85 · T5 off · Powered by Stability AI</p>
+      <div class="design-studio__release">
+        <p>Try <a class="text-link" href="https://huggingface.co/spaces/GALACTUS06/omniverse-design-studio" target="_blank" rel="noopener noreferrer">all five LoRAs</a> in the <a class="text-link" href="https://huggingface.co/GALACTUS06/omniverse-design-sd15-lora/blob/main/OMNIVERSE_Design_Studio.ipynb" target="_blank" rel="noopener noreferrer">Colab and Kaggle notebook</a>. You can count tokens before loading a model.</p>
+        <p>The <a class="text-link" href="https://huggingface.co/GALACTUS06/omniverse-design-studio-local" target="_blank" rel="noopener noreferrer">local ComfyUI installer</a> includes <em>Detailed Description</em> workflows for SD 2.1 and SD3 Medium, with separate fields for composition and details.</p>
+      </div>
     </section>
 
     <section class="project-directory" aria-labelledby="related-title">
