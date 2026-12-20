@@ -604,7 +604,10 @@
 .lab-case .project-directory { margin-bottom: 2.4rem; }
 .lab-case .project-directory__item:last-child { border-bottom: 1px solid var(--color-line); }
 
+.design-studio h2 { text-wrap: balance; }
+
 .design-studio__comparisons,
+.design-studio__release,
 .design-studio__pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -617,12 +620,70 @@
 
 .design-studio__pair { gap: 0.55rem; }
 
+.design-studio__release {
+  margin-top: 1rem;
+  gap: 0.75rem clamp(1.2rem, 3vw, 2.5rem);
+  color: var(--color-ink-soft);
+}
+
 .design-studio__version {
   display: block;
   margin-top: 0.35rem;
   color: var(--color-ink-soft);
   font-size: 0.85rem;
   font-weight: 600;
+}
+
+.prompt-study {
+  margin-top: clamp(1.75rem, 4vw, 3rem);
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+  border-top: 1px solid var(--color-line);
+  align-items: center;
+}
+
+.prompt-study h3 { text-wrap: balance; }
+.prompt-study .portfolio-author-copy { margin: 0.9rem 0; }
+.prompt-study .text-link { font-size: 0.9rem; font-weight: 600; }
+.prompt-study__results { display: grid; gap: 1.25rem; }
+.prompt-study__controls, .prompt-study__short { display: none; }
+
+@supports selector(:has(*)) {
+  .prompt-study__controls {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .prompt-study__controls fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.9rem;
+    min-inline-size: 0;
+    border: 0;
+  }
+
+  .prompt-study__controls legend { font-weight: 600; }
+  .prompt-study__controls label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
+
+  .prompt-study__controls input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--color-accent);
+  }
+
+  .prompt-study:has(#choose-sd3:checked) figure:not(#pavilion-sd3),
+  .prompt-study:has(#choose-sd21:checked) figure:not(#pavilion-sd21),
+  .prompt-study:has(#choose-sd15:checked) figure:not(#pavilion-sd15),
+  .prompt-study:has(#short-prompt:checked) .prompt-study__full { display: none; }
+
+  .prompt-study:has(#short-prompt:checked) img.prompt-study__short { display: block; }
+  .prompt-study:has(#short-prompt:checked) span.prompt-study__short { display: inline; }
 }
 
 .bei-bi-balance { grid-column: 1 / -1; }
@@ -742,7 +803,7 @@
   .portfolio-main { padding-top: calc(var(--header-height) + 1.6rem); }
   .portfolio-secondary, .tour__notes, .tour__tracks { grid-template-columns: minmax(0, 1fr); }
   .portfolio-collaboration { grid-template-areas: "summary" "image"; }
-  .design-studio__comparisons { grid-template-columns: minmax(0, 1fr); }
+  .design-studio__comparisons, .design-studio__release { grid-template-columns: minmax(0, 1fr); }
   .portfolio-project-header { margin-bottom: 0.8rem; }
   .portfolio-secondary > .portfolio-project-header { margin-bottom: 0; }
   .tour__bar { border-bottom: 0; margin-bottom: 0.65rem; }
